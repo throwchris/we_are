@@ -1,0 +1,120 @@
+/* Background */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url('neon.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  
+  /* Center main flip card area vertically */
+  .main-card-container {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Flip Card + Dramatic 3D Sweep */
+  
+  .flip-card {
+    background-color: transparent;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    perspective: 1200px; /* 3D depth */
+  }
+  
+  /* Height is dynamic, controlled via JS for both sides */
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1.25s cubic-bezier(0.25, 0.8, 0.25, 1),
+                box-shadow 0.8s ease;
+    box-shadow: 0 0 16px rgba(0,0,0,0.8);
+  }
+  
+  /* Dramatic flip sweep */
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(185deg) translateZ(15px);
+    box-shadow: 0 0 28px rgba(255,255,255,0.45);
+  }
+  
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  
+  .flip-card-front {
+    background-color: rgba(0,0,0,0.85);
+    color: #fff;
+  }
+  
+  .flip-card-back {
+    background-color: rgba(0,0,0,0.85);
+    color: #fff;
+    transform: rotateY(180deg);
+  }
+  
+  .flip-inner-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  
+  /* Text sizes */
+  .reference-text {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .scripture-text {
+    font-size: 22px;
+    line-height: 1.6;
+    padding: 0 8px 4px 8px;
+  }
+  
+  /* Shimmer Shine */
+  .flip-card-front::after,
+  .flip-card-back::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      rgba(255,255,255,0.04) 0%,
+      rgba(255,255,255,0.22) 50%,
+      rgba(255,255,255,0.04) 100%
+    );
+    transform: skewX(-20deg);
+    animation: shimmer 3s infinite;
+    pointer-events: none;
+  }
+  
+  @keyframes shimmer {
+    0% { left: -150%; }
+    100% { left: 200%; }
+  }
+  
+  /* Mobile Text Adjustments */
+  @media (max-width: 480px) {
+    .reference-text { font-size: 26px; }
+    .scripture-text { font-size: 20px; }
+  }
+  
